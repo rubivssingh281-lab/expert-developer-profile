@@ -27,6 +27,7 @@ EXPECTED_SKILLS = [
     "devops-engineering",
     "fastapi-backend-architecture",
     "frontend-fullstack-engineering",
+    "systems-rust-wasm-edge",
 ]
 
 def check_skills_completeness() -> List[str]:

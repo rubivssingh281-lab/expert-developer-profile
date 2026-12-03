@@ -77,10 +77,13 @@ expert-developer-profile/
 │   │   └── references/            # Fowler PoEAA, FastAPI advanced, PostgreSQL 18, pgvector RRF
 │   ├── frontend-fullstack-engineering/ # 6th Core Skill: Modern Full-Stack Web & Playwright
 │   │   ├── SKILL.md
-│   │   └── references/            # React 19 Compiler, Next.js App Router/RSC, Server Actions, Playwright
+│   │   └── references/            # React 19 Compiler, Next.js App Router/RSC, PPR, Tailwind v4, Playwright
+│   ├── systems-rust-wasm-edge/    # 8th Core Skill: Rust Core, Wasm Component Model & CRDT Edge
+│   │   ├── SKILL.md
+│   │   └── references/            # UniFFI Swift/Kotlin, WIT Wasm, Proxy-Wasm, Automerge/Yrs CRDTs
 │   └── agentic-orchestration/     # 5th Core Skill: Multi-agent execution & MCP contracts
 │       ├── SKILL.md
-│       └── references/            # MCP/A2A, CAPT playbooks, Spec-Driven Harnesses & Trajectory Evals
+│       └── references/            # MCP/A2A, CAPT playbooks, Spec-Driven Harnesses, Cascading & Trajectory Evals
 ├── templates/                     # Golden production blueprints & verification hooks
 │   ├── checklists/
 │   │   └── PR_ARCHITECTURE_SECURITY_CHECKLIST.md

@@ -56,4 +56,14 @@
 - `skills/agentic-orchestration/references/spec-driven-and-trajectory-evals.md`: Added Spec-Driven Development, Engineering Agent Harnesses, and DAG trajectory scoring.
 - `scripts/validate_repo_integrity.py`, `AGENTS.md`, `GEMINI.md`, `CLAUDE.md`, `install.sh`, `README.md`: Updated to validate and orchestrate all 7 skills.
 
+### Integration 6: Complete 8-Domain Industry Synchronization (`M7`)
+- `skills/systems-rust-wasm-edge/`: Added 8th core domain skill covering universal Rust cores (UniFFI), Wasm Component Model (WIT) & Proxy-Wasm, Local-First CRDTs (Automerge/Yrs), and Edge Computing relays.
+- `skills/fastapi-backend-architecture/references/grpc-graphql-resilience-ddd.md`: Added Polyglot API strategy (gRPC/GraphQL/REST), DDD Bounded Contexts, Pact contracts, Circuit Breakers, Bulkheads, and Full Jitter.
+- `skills/cybersecurity-appsec/references/passkeys-opa-pbom-aspm.md`: Added WebAuthn/Passkeys, OPA Rego Policy-as-Code, PBOMs & MLSecOps provenance, and ASPM shadow API defense.
+- `skills/devops-engineering/references/gitops-argocd-finops-chaos.md`: Added Argo CD GitOps & Rollouts, OpenTofu + Kyverno, Shift-Left FinOps (infra + LLM token cost), and automated Chaos Engineering.
+- `skills/aiml-engineering/references/inference-speculative-kvquant-cascading.md`: Added EAGLE-3 Speculative Decoding, KV-Quant/RadixAttention/Chunked Prefill, TensorRT-LLM/SGLang, and SLM-to-MoE Model Cascading.
+- `skills/agentic-orchestration/references/agentic-routing-and-context-engineering.md`: Added prefix-cache prompt ordering, multi-layer context compression, and AgentTokenBudget FinOps circuit breakers.
+- `skills/frontend-fullstack-engineering/references/local-first-ppr-tailwind4.md`: Added Next.js Partial Prerendering (PPR), Tailwind CSS v4 `@theme`, and local-first optimistic UX (`useOptimistic`).
+- `skills/data-engineering-observability/references/streaming-data-contracts-and-tail-sampling.md`: Added Zero-ETL Data Contracts, DuckDB CI quality assertions, and OTel Collector tail-based sampling.
+
 
