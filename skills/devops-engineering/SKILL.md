@@ -36,6 +36,8 @@ lazy_references:
     condition: "Activated when deploying Cilium eBPF L7 network policies, Tetragon kernel execution guards, or KEDA GPU autoscalers"
   - file: "references/idp-gateway-api-dora.md"
     condition: "Activated when designing Internal Developer Platforms (IDPs), Kubernetes Gateway API routes, or DORA/Trunk-Based CI pipelines"
+  - file: "references/gitops-argocd-finops-chaos.md"
+    condition: "Activated when implementing Argo CD GitOps reconciliation, OpenTofu policy gates, FinOps cost tracking, or Chaos Engineering"
 ---
 
 # DevOps, Cloud Infrastructure & SRE Engineering Skill
@@ -47,6 +49,7 @@ Authoritative knowledge base and operational runbooks synthesizing standards fro
 - **HashiCorp Terraform Documentation & Architecture** — [Terraform Enterprise Architecture Reference](./references/terraform-enterprise.md)
 - **eBPF Cilium, Tetragon & KEDA GPU Scaling** — [eBPF, Tetragon & KEDA Reference](./references/ebpf-cilium-tetragon-keda-gitops.md)
 - **Platform Engineering, Gateway API & DORA** — [IDP, Gateway API & DORA Reference](./references/idp-gateway-api-dora.md)
+- **GitOps Argo CD, FinOps & Chaos Engineering** — [GitOps, FinOps & Chaos Engineering Reference](./references/gitops-argocd-finops-chaos.md)
 
 ---
 

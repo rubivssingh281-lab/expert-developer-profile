@@ -34,6 +34,8 @@ lazy_references:
     condition: "Activated when structuring Clean Architecture layers, Unit of Work, Data Mappers, Optimistic/Pessimistic Offline Locks"
   - file: "references/hybrid-pgvector-outbox-idempotency.md"
     condition: "Activated when implementing pgvector HNSW+BM25 RRF hybrid retrieval, Transactional Outbox, or ASGI idempotency middleware"
+  - file: "references/grpc-graphql-resilience-ddd.md"
+    condition: "Activated when designing polyglot gRPC/GraphQL/REST boundaries, DDD bounded contexts, Pact contract tests, or circuit breakers/bulkheads"
 ---
 
 # FastAPI & Distributed Backend Architecture Skill
@@ -42,6 +44,8 @@ Authoritative knowledge base, production patterns, and database engineering guid
 - **FastAPI Official Tutorial & Advanced User Guide** — [FastAPI Advanced Production Patterns Reference](./references/fastapi-advanced-patterns.md)
 - **PostgreSQL 18 Official Documentation Manual** — [PostgreSQL 18 Architecture & Internals Reference](./references/postgresql-18-internals.md)
 - **Martin Fowler's Catalog of Enterprise Application Architecture (PoEAA)** — [Fowler's PoEAA Complete Architectural Catalog](./references/fowler-poeaa-complete-catalog.md)
+- **Hybrid Retrieval, Outbox & Idempotency** — [PostgreSQL 18 Hybrid Retrieval & Outbox Reference](./references/hybrid-pgvector-outbox-idempotency.md)
+- **Polyglot APIs, DDD & Resilience** — [gRPC, GraphQL, DDD & Resilience Reference](./references/grpc-graphql-resilience-ddd.md)
 
 ---
 

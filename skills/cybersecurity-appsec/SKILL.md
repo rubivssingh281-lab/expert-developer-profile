@@ -32,6 +32,8 @@ lazy_references:
     condition: "Activated when auditing HTTP request smuggling, race conditions, CORS, SSRF metadata bypasses, or Web LLM attacks"
   - file: "references/agentic-llm-supply-chain-slsa3.md"
     condition: "Activated when defending against Dual-LLM indirect prompt injection, confused deputy attacks, SLSA Level 3, or Cosign signing"
+  - file: "references/passkeys-opa-pbom-aspm.md"
+    condition: "Activated when implementing WebAuthn/Passkeys, OPA Policy-as-Code authorization, PBOM supply-chain provenance, or API Posture (ASPM)"
 ---
 
 # Cybersecurity & Application Security (AppSec) Skill
@@ -40,6 +42,8 @@ Authoritative security knowledge base, threat modeling protocols, and defensive 
 - **NIST Cybersecurity Framework (CSF) 2.0** — [NIST CSF 2.0 Implementation Guide](./references/nist-csf-2-implementation.md)
 - **OWASP Top 10 Web Application Security Risks & Cheat Sheets** — [OWASP Cheat Sheets Engineering Compendium](./references/owasp-cheat-sheets-guide.md)
 - **PortSwigger Web Security Academy Threat Vectors** — [PortSwigger Attack Playbook & Defenses](./references/portswigger-attack-playbook.md)
+- **Agentic Guardrails & SLSA Level 3** — [Agentic LLM Threat Modeling & Cosign Reference](./references/agentic-llm-supply-chain-slsa3.md)
+- **Passkeys, OPA Policy-as-Code & PBOMs** — [Passkeys, OPA, PBOM & ASPM Reference](./references/passkeys-opa-pbom-aspm.md)
 
 ---
 

@@ -35,6 +35,8 @@ lazy_references:
     condition: "Activated when implementing GRPO reasoning, RLVR verifiable rewards, FP8 vLLM serving, or low-VRAM video diffusion"
   - file: "references/llm-eval-driven-development.md"
     condition: "Activated when designing Eval-Driven Development (EDD), DeepEval pytest gates, calibrated LLM-as-a-Judge, or GraphRAG evaluations"
+  - file: "references/inference-speculative-kvquant-cascading.md"
+    condition: "Activated when optimizing inference with EAGLE-3 speculative decoding, KV-Quant, TensorRT-LLM/SGLang, or SLM-to-MoE cascading"
 ---
 
 # AI/ML, Deep Learning & LLM Systems Engineering Skill
@@ -45,6 +47,7 @@ Authoritative knowledge base, canonical code patterns, and production guidelines
 - **Scikit-Learn & Google ML Foundations** — [Scikit-Learn & Google Machine Learning Foundations Reference](./references/sklearn-google-ml-foundations.md)
 - **RLVR, GRPO & FP8 Serving** — [RLVR, GRPO & vLLM FP8 Reference](./references/rlvr-grpo-vllm-fp8-serving.md)
 - **Eval-Driven Development & Judge Calibration** — [LLM Eval-Driven Development Reference](./references/llm-eval-driven-development.md)
+- **Speculative Decoding, KV-Quant & Model Cascading** — [Inference Optimization & Cascading Reference](./references/inference-speculative-kvquant-cascading.md)
 
 ---
 

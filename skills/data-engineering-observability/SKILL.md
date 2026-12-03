@@ -28,6 +28,8 @@ lazy_references:
     condition: "Activated when processing tabular datasets, Parquet/Iceberg lakehouse storage, zero-copy Arrow transforms, or embedded analytics"
   - file: "references/temporal-durable-execution-otel.md"
     condition: "Activated when designing failure-proof durable workflows with Temporal or instrumenting OpenTelemetry distributed + LLM telemetry"
+  - file: "references/streaming-data-contracts-and-tail-sampling.md"
+    condition: "Activated when enforcing Zero-ETL streaming data contracts, DuckDB CI data quality gates, or OTel tail-based sampling"
 ---
 
 # Data Engineering, Durable Execution & Unified Observability Skill
@@ -35,6 +37,7 @@ lazy_references:
 Authoritative knowledge base and production patterns synthesizing modern data & reliability architectures:
 - **The Lean Open Lakehouse Stack** — [Apache Iceberg, Polars & DuckDB Reference](./references/iceberg-polars-duckdb-stack.md)
 - **Resilient State & Telemetry** — [Temporal Durable Execution & OpenTelemetry Reference](./references/temporal-durable-execution-otel.md)
+- **Streaming Contracts & OTel Tail Sampling** — [Streaming Data Contracts & Tail Sampling Reference](./references/streaming-data-contracts-and-tail-sampling.md)
 
 ---
 

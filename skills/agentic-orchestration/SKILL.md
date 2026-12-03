@@ -34,6 +34,8 @@ lazy_references:
     condition: "Activated when defending against indirect prompt injection, securing tool output pipelines, or enforcing Dual-LLM privilege isolation"
   - file: "references/spec-driven-and-trajectory-evals.md"
     condition: "Activated when building Spec-Driven agent harnesses, preventing phantom velocity, or scoring DAG tool-call trajectories"
+  - file: "references/agentic-routing-and-context-engineering.md"
+    condition: "Activated when optimizing prefix-cache prompt ordering, multi-layer context compression, SLM cascading, or token FinOps budgets"
 ---
 
 # Agentic AI & Multi-Agent Orchestration Skill
@@ -44,6 +46,7 @@ Authoritative knowledge base, canonical architectures, and production guidelines
 - **Autonomous Agent Memory & Token Economics** — [Context Compaction & Episodic Memory Reference](./references/context-compaction-memory.md)
 - **Agentic AI Security & Guardrails** — [Adversarial Prompt Guardrails Reference](./references/adversarial-prompt-guardrails.md)
 - **Spec-Driven Harnesses & Trajectory Evals** — [Spec-Driven & Trajectory Evals Reference](./references/spec-driven-and-trajectory-evals.md)
+- **Agentic Routing & Context Engineering** — [Agentic Routing & Context Engineering Reference](./references/agentic-routing-and-context-engineering.md)
 
 ---
 

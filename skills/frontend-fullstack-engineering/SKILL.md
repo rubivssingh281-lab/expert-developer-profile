@@ -28,6 +28,8 @@ lazy_references:
     condition: "Activated when structuring Next.js App Router directories, RSC vs Client Component boundaries, Server Actions, or React Compiler patterns"
   - file: "references/playwright-e2e-and-web-vitals.md"
     condition: "Activated when authoring Playwright E2E test suites, auth fixtures, or optimizing Core Web Vitals (LCP, INP, CLS)"
+  - file: "references/local-first-ppr-tailwind4.md"
+    condition: "Activated when implementing Partial Prerendering (PPR), Tailwind CSS v4 @theme tokens, or local-first optimistic UX"
 ---
 
 # Modern Frontend & Full-Stack Web Engineering Skill
@@ -35,6 +37,7 @@ lazy_references:
 Authoritative knowledge base and production patterns synthesizing modern web standards from:
 - **React 19 & Next.js App Router Architecture** — [React 19 & Next.js App Router Reference](./references/react19-nextjs-app-router.md)
 - **Resilient E2E Testing & Web Performance** — [Playwright E2E & Core Web Vitals Reference](./references/playwright-e2e-and-web-vitals.md)
+- **Partial Prerendering, Tailwind v4 & Local-First** — [Local-First, PPR & Tailwind v4 Reference](./references/local-first-ppr-tailwind4.md)
 
 ---
 
