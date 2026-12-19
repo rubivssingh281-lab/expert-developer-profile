@@ -62,8 +62,8 @@ COPY --from=builder --chown=nonroot:appgroup /root/.local /home/nonroot/.local
 # Copy application source code
 COPY --chown=nonroot:appgroup . /app
 
-# Switch permanently to unprivileged non-root user
-USER nonroot:appgroup
+# Switch permanently to unprivileged non-root numeric UID:GID
+USER 10001:10001
 
 EXPOSE 8000
 

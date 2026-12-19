@@ -12,11 +12,9 @@ Enforces:
 from __future__ import annotations
 
 import argparse
-import os
 import re
 import sys
 from pathlib import Path
-from typing import List, Tuple
 
 REPO_ROOT = Path(__file__).parent.parent.resolve()
 EXPECTED_SKILLS = [
@@ -30,8 +28,8 @@ EXPECTED_SKILLS = [
     "systems-rust-wasm-edge",
 ]
 
-def check_skills_completeness() -> List[str]:
-    errors: List[str] = []
+def check_skills_completeness() -> list[str]:
+    errors: list[str] = []
     skills_dir = REPO_ROOT / "skills"
     if not skills_dir.is_dir():
         return [f"Skills directory missing: {skills_dir}"]
@@ -49,8 +47,8 @@ def check_skills_completeness() -> List[str]:
             errors.append(f"Missing or empty references/ in {skill}")
     return errors
 
-def check_yaml_frontmatter() -> List[str]:
-    errors: List[str] = []
+def check_yaml_frontmatter() -> list[str]:
+    errors: list[str] = []
     skills_dir = REPO_ROOT / "skills"
     for skill in EXPECTED_SKILLS:
         skill_md = skills_dir / skill / "SKILL.md"
@@ -70,8 +68,8 @@ def check_yaml_frontmatter() -> List[str]:
                 errors.append(f"{skill}/SKILL.md frontmatter missing required key: {required_key}")
     return errors
 
-def check_relative_links() -> List[str]:
-    errors: List[str] = []
+def check_relative_links() -> list[str]:
+    errors: list[str] = []
     md_files = [
         REPO_ROOT / "README.md",
         REPO_ROOT / "AGENTS.md",
@@ -95,8 +93,8 @@ def check_relative_links() -> List[str]:
                 errors.append(f"Broken relative link in {md_file.relative_to(REPO_ROOT)}: '{target}' -> {resolved} not found")
     return errors
 
-def check_mathjax_rendering() -> List[str]:
-    errors: List[str] = []
+def check_mathjax_rendering() -> list[str]:
+    errors: list[str] = []
     # Match inline math $...$ that contains an underscore outside \text{...}
     # Note: We skip code blocks (```) and fenced math (```math ... ```)
     inline_math_regex = re.compile(r"(?<!\$)\$(?!\$)(.*?)(?<!\$)\$(?!\$)")
@@ -112,17 +110,15 @@ def check_mathjax_rendering() -> List[str]:
                 math_expr = match.group(1)
                 # Check for unescaped underscore not preceded by \ or inside \text{...}
                 stripped = re.sub(r"\\text\{[^}]*\}", "", math_expr)
-                if "_" in stripped:
-                    # Check if underscore is unescaped
-                    if re.search(r"(?<!\\)_", stripped):
-                        errors.append(
-                            f"LaTeX error in {md_file.relative_to(REPO_ROOT)}:{line_num} "
-                            f"-> Unescaped underscore in inline math: '${math_expr}$'. Use fenced ```math block instead."
-                        )
+                if "_" in stripped and re.search(r"(?<!\\)_", stripped):
+                    errors.append(
+                        f"LaTeX error in {md_file.relative_to(REPO_ROOT)}:{line_num} "
+                        f"-> Unescaped underscore in inline math: '${math_expr}$'. Use fenced ```math block instead."
+                    )
     return errors
 
-def check_root_sync() -> List[str]:
-    errors: List[str] = []
+def check_root_sync() -> list[str]:
+    errors: list[str] = []
     agents_path = REPO_ROOT / "AGENTS.md"
     gemini_path = REPO_ROOT / "GEMINI.md"
     claude_path = REPO_ROOT / "CLAUDE.md"
@@ -160,7 +156,7 @@ def main() -> int:
     parser.add_argument("--check-sync", action="store_true", help="Verify AGENTS.md, GEMINI.md, and CLAUDE.md synchronization")
     args = parser.parse_args()
 
-    all_errors: List[str] = []
+    all_errors: list[str] = []
 
     print("[INTEGRITY] Validating skill completeness...")
     all_errors.extend(check_skills_completeness())

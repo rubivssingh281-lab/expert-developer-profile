@@ -63,7 +63,7 @@ def main() -> int:
             return 0
         print(snapshot)
         return 0
-    except Exception as exc:
+    except (OSError, ValueError) as exc:
         print(f"[COMPACTOR] Error: {exc}", file=sys.stderr)
         return 1
 

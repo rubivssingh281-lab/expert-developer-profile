@@ -1,22 +1,23 @@
 from __future__ import annotations
 
 import asyncio
-from contextlib import asynccontextmanager
 import time
-from typing import Annotated, AsyncGenerator
+from collections.abc import AsyncGenerator
+from contextlib import asynccontextmanager
+from typing import Annotated
 from uuid import UUID, uuid4
 
+import jwt
+import structlog
+import torch
 from fastapi import Depends, FastAPI, HTTPException, Request, Response, Security, status
 from fastapi.responses import JSONResponse, PlainTextResponse
 from fastapi.security import OAuth2PasswordBearer, SecurityScopes
-import jwt
 from pydantic import BaseModel, ConfigDict, Field
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker, create_async_engine
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
-import structlog
-import torch
-import torch.nn as nn
+from torch import nn
 
 # --- Structured Logging Configuration ---
 structlog.configure(
@@ -88,7 +89,8 @@ class DeepInferenceModel(nn.Module):
         )
 
     def forward(self, x: torch.Tensor) -> torch.Tensor:
-        return self.network(x)
+        out: torch.Tensor = self.network(x)
+        return out
 
 # --- Dynamic Micro-Batching Configuration & Types ---
 BATCH_SIZE = 16
@@ -96,7 +98,7 @@ BATCH_TIMEOUT_SECONDS = 0.015  # 15ms collection window to protect P99 latency
 MAX_QUEUE_CAPACITY = 1024
 
 class QueueItem:
-    __slots__ = ("features", "future", "created_at")
+    __slots__ = ("created_at", "features", "future")
 
     def __init__(self, features: list[float], future: asyncio.Future[tuple[int, float]]) -> None:
         self.features = features
@@ -135,7 +137,7 @@ async def dynamic_batch_worker(app: FastAPI) -> None:
             try:
                 item = await asyncio.wait_for(inference_queue.get(), timeout=remaining)
                 batch.append(item)
-            except asyncio.TimeoutError:
+            except TimeoutError:
                 break
 
         TOTAL_BATCHES += 1
@@ -144,9 +146,9 @@ async def dynamic_batch_worker(app: FastAPI) -> None:
 
         try:
             # Execute vectorized forward pass with CUDA OOM recovery
-            def execute_forward() -> list[tuple[int, float]]:
+            def execute_forward(batch_inputs: list[list[float]] = tensor_inputs) -> list[tuple[int, float]]:
                 with torch.inference_mode():
-                    tensor_batch = torch.tensor(tensor_inputs, dtype=torch.float32, device=device)
+                    tensor_batch = torch.tensor(batch_inputs, dtype=torch.float32, device=device)
                     logits = model(tensor_batch)
                     probs = torch.softmax(logits, dim=-1)
                     classes = torch.argmax(probs, dim=-1).cpu().tolist()
@@ -159,13 +161,13 @@ async def dynamic_batch_worker(app: FastAPI) -> None:
                 logger.error("cuda_oom_detected_clearing_cache", error=str(oom_exc))
                 if torch.cuda.is_available():
                     torch.cuda.empty_cache()
-                raise oom_exc
+                raise
 
             for future, res in zip(futures, results):
                 if not future.done():
                     future.set_result(res)
 
-        except Exception as exc:
+        except (RuntimeError, ValueError, TypeError, OSError) as exc:
             for future in futures:
                 if not future.done():
                     future.set_exception(exc)
@@ -337,7 +339,7 @@ async def predict_and_audit(
     try:
         async with asyncio.timeout(3.0):
             predicted_class, confidence = await future
-    except asyncio.TimeoutError:
+    except TimeoutError:
         raise HTTPException(
             status_code=status.HTTP_504_GATEWAY_TIMEOUT,
             detail="Inference execution timed out",

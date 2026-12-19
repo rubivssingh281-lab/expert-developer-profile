@@ -12,12 +12,13 @@ from __future__ import annotations
 
 import os
 from pathlib import Path
-from typing import Annotated, Any, Dict, List, Literal, Optional
-from fastapi import Depends, FastAPI, HTTPException, Request, Security, status
-from fastapi.responses import JSONResponse
-from fastapi.security import SecurityScopes, HTTPBearer, HTTPAuthorizationCredentials
-from pydantic import BaseModel, ConfigDict, Field
+from typing import Annotated, Any, Literal
+
 import jinja2
+from fastapi import FastAPI, HTTPException, Request, Security, status
+from fastapi.responses import JSONResponse
+from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer, SecurityScopes
+from pydantic import BaseModel, ConfigDict, Field
 
 app = FastAPI(
     title="Enterprise MCP & A2A Service",
@@ -38,15 +39,15 @@ class JSONRPCRequest(BaseModel):
     model_config = ConfigDict(extra="forbid", strict=True)
     jsonrpc: Literal["2.0"] = "2.0"
     method: str
-    params: Optional[Dict[str, Any]] = None
-    id: Optional[int | str] = None
+    params: dict[str, Any] | None = None
+    id: int | str | None = None
 
 class JSONRPCResponse(BaseModel):
     model_config = ConfigDict(extra="forbid", strict=True)
     jsonrpc: Literal["2.0"] = "2.0"
-    result: Optional[Any] = None
-    error: Optional[Dict[str, Any]] = None
-    id: Optional[int | str] = None
+    result: Any | None = None
+    error: dict[str, Any] | None = None
+    id: int | str | None = None
 
 class ProblemDetails(BaseModel):
     model_config = ConfigDict(extra="forbid", strict=True)
@@ -54,7 +55,7 @@ class ProblemDetails(BaseModel):
     title: str
     status: int
     detail: str
-    instance: Optional[str] = None
+    instance: str | None = None
 
 class PlaybookInput(BaseModel):
     model_config = ConfigDict(extra="forbid", strict=True)
@@ -70,8 +71,8 @@ class PlaybookInput(BaseModel):
 
 async def verify_oauth_scopes(
     security_scopes: SecurityScopes,
-    credentials: Optional[HTTPAuthorizationCredentials] = Security(security_scheme),
-) -> Dict[str, Any]:
+    credentials: Annotated[HTTPAuthorizationCredentials | None, Security(security_scheme)] = None,
+) -> dict[str, Any]:
     """Validates mock/production OAuth 2.1 Bearer token scopes."""
     token = credentials.credentials if credentials else None
     if not token:
@@ -99,7 +100,7 @@ async def verify_oauth_scopes(
 # ==============================================================================
 
 @app.get("/.well-known/agent.json", tags=["A2A Discovery"])
-async def get_agent_card() -> Dict[str, Any]:
+async def get_agent_card() -> dict[str, Any]:
     """Returns the A2A v1.0 AgentCard specification for discovery."""
     return {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -136,7 +137,7 @@ async def get_agent_card() -> Dict[str, Any]:
 @app.post("/mcp", tags=["Model Context Protocol"], response_model=JSONRPCResponse)
 async def handle_mcp_rpc(
     rpc_req: JSONRPCRequest,
-    user: Annotated[Dict[str, Any], Security(verify_oauth_scopes, scopes=["mcp:tools:read"])],
+    user: Annotated[dict[str, Any], Security(verify_oauth_scopes, scopes=["mcp:tools:read"])],
 ) -> JSONRPCResponse:
     """Handles standard JSON-RPC 2.0 MCP requests."""
     method = rpc_req.method
@@ -175,7 +176,10 @@ async def handle_mcp_rpc(
                 env = jinja2.Environment(
                     loader=jinja2.FileSystemLoader(str(PLAYBOOKS_DIR)),
                     undefined=jinja2.StrictUndefined,
-                    autoescape=False,
+                    autoescape=jinja2.select_autoescape(
+                        enabled_extensions=("html", "htm", "xml"),
+                        default_for_string=False,
+                    ),
                 )
                 template = env.get_template("incident_and_architecture_audit.j2.md")
                 rendered_output = template.render(**validated_input.model_dump())
@@ -183,10 +187,10 @@ async def handle_mcp_rpc(
                     id=rpc_req.id,
                     result={"content": [{"type": "text", "text": rendered_output}]},
                 )
-            except Exception as exc:
+            except (ValueError, jinja2.TemplateError, OSError) as exc:
                 return JSONRPCResponse(
                     id=rpc_req.id,
-                    error={"code": -32602, "message": f"Invalid playbook parameters: {str(exc)}"},
+                    error={"code": -32602, "message": f"Invalid playbook parameters: {exc!s}"},
                 )
 
         return JSONRPCResponse(
