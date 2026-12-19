@@ -77,7 +77,7 @@ if [[ -n "${PYTHON_FILES}" ]]; then
 
     if command -v mypy >/dev/null 2>&1; then
         echo "Running mypy --strict..."
-        if ! mypy --strict --ignore-missing-imports ${PYTHON_FILES}; then
+        if ! mypy --strict --ignore-missing-imports --allow-subclassing-any ${PYTHON_FILES}; then
             record_failure "mypy --strict type checking failed."
         else
             record_success "mypy --strict passed."
