@@ -66,4 +66,14 @@
 - `skills/frontend-fullstack-engineering/references/local-first-ppr-tailwind4.md`: Added Next.js Partial Prerendering (PPR), Tailwind CSS v4 `@theme`, and local-first optimistic UX (`useOptimistic`).
 - `skills/data-engineering-observability/references/streaming-data-contracts-and-tail-sampling.md`: Added Zero-ETL Data Contracts, DuckDB CI quality assertions, and OTel Collector tail-based sampling.
 
+### Integration 7: Live 22-Search Production Stability Refresh (`M8`)
+- `skills/agentic-orchestration/references/mcp-a2a-protocol-architecture.md`: Added MCP OAuth 2.1 (`RFC 9728`, `RFC 8707` Resource Indicators, Client ID Metadata Documents, PKCE `S256`, out-of-band elicitation) and A2A bounded Maker-Checker FSM.
+- `skills/aiml-engineering/references/`: Added FSDP2 `fully_shard` + `DTensor` + Selective Activation Checkpointing + `torchao`, vLLM/SGLang Prefill-Decode (P/D) disaggregation with FP8 KV transport, and DeepEval CI stochastic variance gates.
+- `skills/cybersecurity-appsec/references/`: Added OWASP Agentic Top 10 (`ASI01`–`ASI07`), Sigstore Fulcio/Rekor verification, and SPIFFE/SPIRE SVIDs + NIST AAL2/AAL3 Passkeys in OPA Rego.
+- `skills/data-engineering-observability/references/`: Added Iceberg v3 Deletion Vectors (Roaring Bitmaps), Apache Polaris REST Catalog, zero-copy `DuckDB -> Arrow -> Polars` / ADBC / Flight SQL, and Temporal workflow replay-safe OTel GenAI tracing.
+- `skills/devops-engineering/references/`: Added Tetragon `/tmp/` `Sigkill` + 48–72h observability rollout + Cilium DSR, Chainguard rootless digest pinning, and Argo CD `ApplicationSet` + OpenTofu KMS state encryption + ESO.
+- `skills/fastapi-backend-architecture/references/`: Added `pgvector` HNSW Iterative Scans (`hnsw.iterative_scan`), `halfvec`, RFC 9457 Problem Details, and `asyncpg` + PgBouncer transaction pooling `statement_cache_size: 0`.
+- `skills/frontend-fullstack-engineering/references/`: Added Next.js 15/16 uncached defaults, async request APIs, `drizzle-zod`, and `< 50ms` main-thread INP budgets.
+- `skills/systems-rust-wasm-edge/references/`: Added WASI 0.2 (`wasi:http/proxy`), UniFFI static/shared artifacts, Loro CRDT, SQLite Wasm on OPFS, and Cloudflare Durable Objects with embedded SQLite + WebSocket Hibernation.
+
 

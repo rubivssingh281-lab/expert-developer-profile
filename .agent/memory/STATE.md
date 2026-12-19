@@ -26,4 +26,5 @@
   - `M5`: CSE Student Mentorship Engine (`π=student-mentor`) - COMPLETED
   - `M6`: 2026 Industry Expansion (7 Core Skills: Full-Stack Web, Data/OTel, EDD/DeepEval, IDPs/Gateway API, Spec-Driven Harnesses) - COMPLETED
   - `M7`: Complete 8-Domain Industry Synchronization (gRPC/GraphQL/Resilience, Passkeys/OPA/PBOM/ASPM, ArgoCD/FinOps/Chaos, EAGLE-3/KV-Quant/Cascading, PPR/Tailwind4, Streaming Contracts/Tail Sampling, Rust/Wasm/CRDT Edge Skill) - COMPLETED
+  - `M8`: Live 22-Search Stable Production Refresh (MCP OAuth 2.1 RFC 9728/8707, FSDP2+torchao SAC, P/D Disaggregation, OWASP Agentic ASI01-ASI10, SPIFFE/SPIRE, Iceberg v3 DVs+Polaris, DuckDB-Arrow-Polars+ADBC, Temporal Replay-Safe OTel GenAI, Cilium DSR/Tetragon, Chainguard Rootless, ArgoCD ApplicationSet+OpenTofu Encryption, pgvector Iterative Scans+asyncpg PgBouncer, Next.js 15/16+drizzle-zod+INP, WASI 0.2+Loro+SQLite OPFS+Cloudflare Durable Objects) - COMPLETED
 - **Open Blockers**: None
