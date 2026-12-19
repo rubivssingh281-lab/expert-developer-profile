@@ -70,3 +70,32 @@ def query_iceberg_snapshot(iceberg_metadata_path: str, tenant_id: str) -> list[t
 | **Hidden Partitioning** | Define `days(event_ts)` transforms in table metadata so analysts never write brittle manual partition filters. |
 | **Small-File Compaction** | Schedule periodic `rewrite_data_files` maintenance to compact streaming micro-batches into optimal 128–512 MB Parquet files. |
 | **Catalog Governance** | Use an open REST Catalog (Polaris / Lakekeeper / Unity) so multiple engines share atomic table commits safely. |
+
+---
+
+## 4. Apache Iceberg v3 (Deletion Vectors), Polaris & Zero-Copy Arrow Pipelines
+
+### 4.1 Iceberg Format Version 3 & Apache Polaris
+- **Deletion Vectors (DVs)**: Replace v2 positional delete file proliferation (and expensive sort-merge read amplification) with compact **Roaring Bitmaps** (Puffin blobs or inline), enabling `O(1)` deleted-row skips during scans.
+- **Native Row Lineage**: Format v3 tracks `_row_id` and `_last_updated_sequence_number` natively for downstream incremental CDC without brittle custom columns.
+- **Maintenance & Polaris Credential Vending**: Use **Apache Polaris** REST Catalog for RBAC and short-lived scoped storage credential vending; pair `binpack` (streaming) or `sort`/`z-order` (off-peak analytical) `rewrite_data_files` with `remove_orphan_files` using a safe `>= 3 day` retention window.
+
+### 4.2 Zero-Copy `DuckDB -> Arrow -> Polars` & `ADBC / Flight SQL`
+Eliminate row-wise JDBC/ODBC serialization taxes by passing Apache Arrow C Data Interface buffers directly in memory or over gRPC (**Arrow Flight SQL** / **ADBC**):
+
+```python
+from __future__ import annotations
+
+import duckdb
+import polars as pl
+
+def zero_copy_duckdb_to_polars(parquet_glob: str) -> pl.DataFrame:
+    """Pushes aggregations to DuckDB and hands Arrow memory zero-copy to Polars."""
+    with duckdb.connect(database=":memory:") as conn:
+        arrow_tbl = conn.execute(
+            "SELECT tenant_id, SUM(amount_usd) AS total FROM read_parquet(?) GROUP BY 1",
+            [parquet_glob],
+        ).fetch_arrow_table()
+    return pl.from_arrow(arrow_tbl).lazy().filter(pl.col("total") > 1000).collect()
+```
+

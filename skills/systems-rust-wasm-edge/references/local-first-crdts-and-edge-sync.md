@@ -6,15 +6,15 @@ Authoritative guide for engineering offline-capable, conflict-free collaborative
 
 ## 1. Why Local-First + CRDTs?
 
-Traditional request/response CRUD apps break offline and lose concurrent edits under naive "last-write-wins" overwrites. **CRDTs** (such as **Automerge** and **Yrs / Yjs**) guarantee deterministic mathematical convergence: any two devices applying the same set of updates in *any order* arrive at the identical final state (**Commutative, Associative, Idempotent**).
+Traditional request/response CRUD apps break offline and lose concurrent edits under naive "last-write-wins" overwrites. **CRDTs** (such as **Automerge**, **Loro**, and **Yrs / Yjs**) guarantee deterministic mathematical convergence: any two devices applying the same set of updates in *any order* arrive at the identical final state (**Commutative, Associative, Idempotent**).
 
 ---
 
-## 2. Deterministic CRDT State Vector Sync Flow
+## 2. Client SQLite/OPFS + Cloudflare Durable Objects Edge Sync
 
-1. **Local Mutation (`< 1ms`)**: User edits state locally; the embedded Rust CRDT engine appends an operation to local SQLite/OPFS and updates UI immediately.
+1. **Browser SQLite on OPFS**: Bypass IndexedDB quota and latency ceilings by running **SQLite Wasm** directly on the **Origin Private File System (OPFS)** for ACID persistence and `< 1ms` local mutations.
 2. **State Vector Exchange**: On reconnect, Client A sends its compact **State Vector** (summary of seen sequence numbers per actor) over WebSocket/WebRTC to the nearest **Edge Compute Relay**.
-3. **Minimal Delta Transfer**: The Edge relay computes *only* the missing operations and streams back the binary delta—preserving mobile battery and cellular bandwidth.
+3. **Cloudflare Durable Objects + WebSocket Hibernation**: Map each document/workspace to a single-threaded **Cloudflare Durable Object** with **built-in transactional SQLite** and **WebSocket Hibernation**—eliminating sync race conditions and keeping idle WebSocket costs near zero while preserving state.
 
 ```rust
 use std::collections::BTreeMap;

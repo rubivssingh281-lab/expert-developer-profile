@@ -165,3 +165,22 @@ async def outbox_dispatcher_loop(session_factory: async_sessionmaker[AsyncSessio
         await asyncio.sleep(1.0)
 ```
 
+---
+
+## 4. `pgvector` HNSW Iterative Scans & Half-Precision (`halfvec`) Tuning
+
+Filtered vector queries (`WHERE tenant_id = :id ORDER BY embedding <=> :q LIMIT 10`) suffer from under-fetching when global top-K neighbors belong to other tenants. Solve this per transaction without polluting PgBouncer sessions using `SET LOCAL`:
+
+```sql
+BEGIN;
+SET LOCAL hnsw.iterative_scan = 'relaxed_order';
+SET LOCAL hnsw.ef_search = 120;
+SET LOCAL hnsw.max_scan_tuples = 25000;
+-- Execute filtered tenant hybrid/vector query here
+COMMIT;
+```
+
+- **`halfvec(dim)`**: Halves HNSW index RAM footprint with negligible recall drop; size `maintenance_work_mem` (`2GB–8GB+`) during index builds to avoid disk spills.
+- **Composite Outbox Index**: Index `(processed_at, created_at)` where `processed_at IS NULL` so `SKIP LOCKED` pollers perform fast index scans instead of sequential sweeps.
+
+

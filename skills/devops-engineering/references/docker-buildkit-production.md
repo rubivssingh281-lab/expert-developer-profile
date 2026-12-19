@@ -68,4 +68,13 @@ Docker builds execute top-to-bottom. A change on line $N$ invalidates the cache 
 ## 4. Rootless Execution & Security Context
 - **Never run as UID 0**: Create an unprivileged user (`groupadd -g 10001 appgroup && useradd -u 10001 -g appgroup appuser`).
 - **Read-Only Root Filesystem**: Configure runtime to run with `--read-only`. Mount writeable temporary directories as `tmpfs` (`/tmp`).
+
+---
+
+## 5. Chainguard / Distroless Images, Rootless BuildKit & OCI Digests
+
+- **Zero-Shell Runtime (`Chainguard` / `Distroless`)**: Prefer minimal runtime bases (`cgr.dev/chainguard/static:latest` with `USER 65532:65532`) containing zero package managers (`apt`/`apk`) or shells (`sh`/`bash`), cutting CVEs near zero.
+- **Rootless CI Builders**: Run `moby/buildkit:rootless` (or `cgr.dev/chainguard/buildkit:latest-rootless`) in user namespaces instead of privileged Docker-in-Docker (`--privileged`) runners, and share layers across ephemeral runners via `--cache-to` / `--cache-from` registry backends.
+- **Immutable Digest Pinning**: Pin production base images by immutable SHA-256 digest (`image@sha256:...`) rather than mutable `:latest` tags.
+
 - **Drop Linux Capabilities**: Drop `ALL` and add only what is explicitly needed (e.g., `NET_BIND_SERVICE`).

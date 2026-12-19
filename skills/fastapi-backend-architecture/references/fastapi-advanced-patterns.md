@@ -162,8 +162,8 @@ async def stream_tokens():
 
 ---
 
-## 4. RFC 7807 Structured Problem Details
-Never emit ad-hoc error JSON. Always return RFC 7807 standard objects:
+## 4. RFC 9457 Structured Problem Details & PgBouncer `asyncpg` Hygiene
+Never emit ad-hoc error JSON or leak internal stack traces in production. Always return **RFC 9457** (`application/problem+json`) standard objects:
 
 ```json
 {
@@ -174,3 +174,20 @@ Never emit ad-hoc error JSON. Always return RFC 7807 standard objects:
   "instance": "/api/v1/accounts/123/withdraw"
 }
 ```
+
+### PgBouncer Transaction Pooling + `asyncpg` + Pydantic v2
+When routing SQLAlchemy 2.0 `asyncpg` through **PgBouncer in transaction pooling mode**, disable statement caching to prevent `DuplicatePreparedStatementError`:
+
+```python
+engine = create_async_engine(
+    DATABASE_URL,
+    pool_size=10,
+    max_overflow=5,
+    pool_pre_ping=True,
+    pool_recycle=300,
+    connect_args={"statement_cache_size": 0, "prepared_statement_cache_size": 0},
+)
+```
+
+- Use FastAPI `lifespan` context managers (not legacy `@app.on_event`), run Uvicorn with `uvloop`, and configure Pydantic v2 DTOs with `ConfigDict(from_attributes=True)` for ORM mapping.
+

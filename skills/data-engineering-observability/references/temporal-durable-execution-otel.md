@@ -80,3 +80,12 @@ def trace_llm_tool_step(
 - **Unified OTLP Pipeline**: Route application traces, structured JSON logs (`trace_id`, `span_id`), RED/USE metrics, and LLM token/cost telemetry through a single OpenTelemetry Collector.
 - **Actor Attribution**: Tag every mutating operation with both authenticated human `user_id` and autonomous `agent.actor_id` to audit agent-initiated changes.
 - **DORA Integration**: Derive Deployment Frequency, Lead Time for Changes, MTTR, and Change Failure Rate directly from CI/CD and OTel trace metadata.
+
+---
+
+## 3. Temporal Replay Safety & OTel Collector Production Hardening
+
+- **Workflow Replay Invariant**: Temporal workflows replay deterministic event histories during recovery. **Never** emit external OTLP spans or invoke LLM SDKs directly inside `@workflow.defn` code—wrap all LLM calls, tool executions, and `gen_ai.*` span emissions strictly inside `@activity.defn` workers and propagate `traceparent` headers across activity boundaries.
+- **GenAI Semantic Attributes**: Standardize spans on `gen_ai.operation.name` (`chat`, `embeddings`), `gen_ai.request.model`, `gen_ai.usage.input_tokens`, and `gen_ai.usage.output_tokens`, validated in CI via OpenTelemetry Weaver.
+- **Sticky Collector Routing & PII Scrubbing**: Place a Trace-ID consistent-hashing load-balancing exporter in front of OTel Collector tail-sampling nodes so asynchronous Temporal spans reach the same collector instance, and run `transform`/redaction processors to scrub secrets/PII from `gen_ai.*.message` payloads before export.
+

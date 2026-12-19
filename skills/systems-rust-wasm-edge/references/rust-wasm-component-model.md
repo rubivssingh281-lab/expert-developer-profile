@@ -43,7 +43,10 @@ world edge-worker {
 
 ---
 
-## 3. Production Rust Guardrails
+## 3. Production Rust Guardrails & WASI 0.2 Targets
 - **Zero `unsafe` by Default**: Enforce `#![forbid(unsafe_code)]` in domain crates; isolate any FFI glue behind minimal audited wrappers.
 - **No Panics Across FFI/Wasm**: Never call `.unwrap()` or `.expect()` on untrusted input in exported functions; return typed `Result<T, DomainError>` mapped cleanly across UniFFI/WIT boundaries.
-- **Proxy-Wasm for Gateways**: Compile lightweight auth/telemetry filters to `wasm32-wasip1` for sandboxed execution inside Envoy/Istio service meshes without sidecar restarts.
+- **WASI 0.2 (`wasi:cli` / `wasi:http/proxy`)**: Target standardized capability-based WASI 0.2 worlds on Wasmtime, WasmEdge, Fastly Compute, or Cloudflare Workers instead of legacy POSIX emulation.
+- **UniFFI Native Mobile Packaging**: Generate idiomatic Swift/Kotlin bindings via UniFFI proc-macros or `.udl` files compiled into `.a`, `.so`, or `.framework` artifacts without manual JNI boilerplate.
+- **Proxy-Wasm for Gateways**: Compile lightweight auth/telemetry filters to `wasm32-wasip1` for sandboxed execution inside Envoy/Istio/Kong proxies without process restarts.
+

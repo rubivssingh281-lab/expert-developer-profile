@@ -122,3 +122,11 @@ export function CreatePostForm() {
   );
 }
 ```
+
+---
+
+## 4. Next.js 15/16 Semantics & Drizzle-Zod Schema Derivation
+
+- **Uncached Defaults & Async Request APIs**: Next.js 15/16 defaults `fetch()` and route handlers to uncached execution (preventing stale data bugs) and requires awaiting dynamic request APIs (`await cookies()`, `await headers()`, `await searchParams`). Enable `reactCompiler: true` in `next.config.ts` and use `useFormStatus` for deep submit buttons without prop drilling.
+- **Single-Source Schema Derivation (`drizzle-zod`)**: Generate runtime Zod validators straight from Drizzle Postgres tables (`createInsertSchema(table)`) so DB constraints and Server Action validation never drift.
+

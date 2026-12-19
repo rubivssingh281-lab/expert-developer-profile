@@ -169,3 +169,9 @@ spec:
             - action: Sigkill
 ```
 
+### 4.3 Production Tetragon & Cilium Hardening Rules
+- **Writable Path Binary Block**: Also match `sys_execve` prefix paths `/tmp/`, `/var/tmp/`, and `/dev/shm/` with `Sigkill` and `rateLimit` (`limit: 10`, `timeWindow: 1s`) to neutralize in-memory/tmp payload staging.
+- **Safe Rollout Discipline**: Deploy new `TracingPolicy` rules in **observability-only mode** (log-only) for 48–72 hours to audit false positives before enabling inline `Sigkill` enforcement.
+- **Immutable Node OS & Cilium DSR**: On immutable OS nodes (e.g., Talos Linux), mount `/sys/kernel/tracing` into Tetragon DaemonSets; enable Cilium **Direct Server Return (DSR)** and multi-pool IPAM for low-CPU Gateway API ingress throughput.
+
+

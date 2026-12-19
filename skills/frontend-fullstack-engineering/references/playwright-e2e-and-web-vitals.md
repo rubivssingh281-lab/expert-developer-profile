@@ -69,5 +69,8 @@ test("creates a post and survives reload", async ({ page }) => {
 | Metric | Target | Production Enforcement |
 | :--- | :--- | :--- |
 | **LCP** (Largest Contentful Paint) | `< 2.5s` | Server-render above-the-fold content via RSC; preload hero images with `priority` (`next/image`). |
-| **INP** (Interaction to Next Paint) | `< 200ms` | Offload heavy transforms off main thread; leverage `useTransition` / `useActionState` to yield frames. |
+| **INP** (Interaction to Next Paint) | `< 200ms` | Keep main-thread tasks `< 50ms`; offload heavy JSON/Zod parsing to Web Workers, use CSS GPU `transition-transform`, and yield frames via `useTransition`/`useActionState`. |
 | **CLS** (Cumulative Layout Shift) | `< 0.1` | Always reserve explicit `width`/`height` or aspect-ratio boxes; use `next/font` zero-shift font loading. |
+
+- **Playwright INP Regression Budgets**: Measure interaction-to-visible-feedback latency (`< 200ms`) directly inside critical Playwright E2E flows alongside Lighthouse CI budgets.
+

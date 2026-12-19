@@ -49,3 +49,12 @@ spec:
     correlation: "25"
   duration: "2m"
 ```
+
+---
+
+## 5. Production GitOps Governance, OpenTofu State Encryption & ESO
+
+- **Argo CD `ApplicationSet` Scale**: Use `Git` and `Cluster` generators across multi-region clusters with `selfHeal: true` and carefully scoped `prune` guards (protecting stateful PVCs/databases), keeping source code repos decoupled from deployment manifest repos.
+- **OpenTofu Native State Encryption**: Configure native `encryption` blocks backed by AWS/GCP KMS or Vault so remote state files never store plaintext credentials at rest.
+- **External Secrets Operator (ESO) & FinOps Tagging**: Never store secrets in Git—sync them dynamically at runtime via ESO/Vault, and enforce `app.kubernetes.io/part-of`, `cost-center`, and `team` labels for Kubecost/OpenCost chargebacks.
+
