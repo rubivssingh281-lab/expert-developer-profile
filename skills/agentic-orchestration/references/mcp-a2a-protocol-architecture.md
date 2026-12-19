@@ -140,3 +140,18 @@ class MCPtoA2ABridge:
 - Implement tool search endpoints (`tools/search`) and dynamic Python/code execution execution wrappers where the agent discovers schemas on-demand.
 - Propagate OpenTelemetry trace contexts (`traceparent` header) across all horizontal A2A and vertical MCP requests.
 
+---
+
+## 5. MCP OAuth 2.1 Authorization & A2A Bounded State Machines (2026 Standard)
+
+### 5.1 Remote MCP OAuth 2.1 Security Flow
+Remote Streamable HTTP MCP servers act as **OAuth 2.1 Resource Servers**:
+1. **Discovery (`RFC 9728` & `RFC 8414`)**: Unauthenticated calls return `401 Unauthorized` with `WWW-Authenticate` pointing to `/.well-known/oauth-protected-resource` and the Authorization Server metadata.
+2. **Client ID Metadata Documents**: Prefer static hosted Client ID Metadata Documents over open Dynamic Client Registration (`RFC 7591`), which enterprise IdPs (Okta, Entra ID, Keycloak) commonly disable.
+3. **PKCE (`S256`) + Resource Indicators (`RFC 8707`)**: Cryptographically bind the issued access token to the exact target MCP server `resource` URI so tokens cannot be replayed across unrelated MCP servers.
+4. **Anti-Confused-Deputy & Out-of-Band Elicitation**: Never forward raw incoming client tokens directly to downstream databases unless performing explicit OAuth token exchange with narrowed audience claims. Capture `401` challenges in the host UI and surface an interactive out-of-band authorization prompt rather than letting autonomous agent loops retry blindly.
+
+### 5.2 A2A Bounded Maker-Checker State Machine
+Under Linux Foundation A2A (`/.well-known/agent-card.json`), pair agent handoffs with a deterministic finite-state machine (`Awaiting_A2A_Response` -> `Evaluating_Artifact` -> `Next_Step`) and sandwich **OPA / JSON Schema validation gates** between `Maker` and `Checker` agents with a strict `max_retries` cap.
+
+

@@ -63,3 +63,13 @@ allow if {
 - **Pipeline Bills of Materials (PBOMs)**: Go beyond static dependency SBOMs by recording every CI build step, runner identity, base container digest, and AI model weight hash (`safetensors` + SHA-256) to block upstream maintainer poisoning.
 - **MLSecOps Model Provenance**: Reject arbitrary `pickle`/`torch.load(..., weights_only=False)` artifacts; enforce `safetensors` and Cosign attestations for weights.
 - **API Posture Governance (ASPM)**: Continuously diff live OpenAPI routes against gateway logs to detect undocumented *"shadow APIs"* and correlate runtime behavior anomalies (automated scraping, multi-step business logic abuse, credential stuffing).
+
+---
+
+## 4. SPIFFE / SPIRE Workload Identity + Passkey Tiered Assurance
+
+Combine human **FIDO2 Passkeys** with non-human **SPIFFE/SPIRE** cryptographic workload attestation to eliminate static API keys and implicit east-west network trust:
+- **Human Assurance Tiers**: Use synced passkeys for standard workforce access (**NIST AAL2**) and device-bound hardware security keys for privileged production/admin consoles (**NIST AAL3**).
+- **SPIFFE SVIDs (`spiffe://trust-domain/path`)**: **SPIRE** attests container/Kubernetes properties and rotates short-lived X.509/JWT **SVIDs** (e.g., 60-minute TTL) for automatic mTLS between services.
+- **Unified OPA Rego Evaluation**: OPA inspects *both* the human Passkey-backed JWT claims and the calling microservice's SPIFFE SVID extracted from the mTLS client certificate before allowing any request.
+

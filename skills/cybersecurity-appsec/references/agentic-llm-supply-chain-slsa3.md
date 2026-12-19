@@ -74,3 +74,27 @@ def validate_outbound_url(url: str) -> str:
 - **Server-Side Allowlisting**: Backend tool registries must strictly validate incoming tool execution calls against user session RBAC/ABAC tokens—never trust the agent's self-reported permissions.
 - **Canary Tokens**: Embed unique canary strings inside system prompts; automated egress tripwires trigger immediate alerts and session severance if a canary token appears in outbound payloads.
 
+---
+
+## 5. OWASP Top 10 for Agentic Applications (`ASI01`–`ASI10`) & Fulcio/Rekor Verification
+
+| Risk ID | Agentic Threat | Mandatory Mitigation |
+| :--- | :--- | :--- |
+| **`ASI01`** | **Agent Goal Hijack** | Dual-LLM quarantine + structural `<untrusted_payload>` boundaries. |
+| **`ASI02`** | **Tool Misuse & Exploitation** | Strict Pydantic draft-2020-12 schema validation + destructive HITL gate. |
+| **`ASI03`** | **Identity & Privilege Abuse** | Short-lived scoped OAuth 2.1 tokens (`RFC 8707`); zero broad service accounts. |
+| **`ASI04`** | **Agent Supply Chain** | Pin MCP servers/plugins + `slsa-framework/slsa-github-generator` Level 3 provenance. |
+| **`ASI05`** | **Inappropriate Code Execution** | Ephemeral sandbox containers / WASI capability isolation (`--read-only`). |
+| **`ASI06`** | **Memory & State Poisoning** | Sanitize RAG chunks before vector ingestion; bind `tenant_id` predicates. |
+| **`ASI07`** | **Insecure Inter-Agent Comms** | Sign/verify A2A envelopes over mTLS with SPIFFE SVIDs. |
+
+### Downstream Keyless Verification (Sigstore Fulcio + Rekor)
+```bash
+cosign verify-attestation \
+  --type cyclonedx \
+  --certificate-identity "https://github.com/org/repo/.github/workflows/secure-release.yml@refs/tags/*" \
+  --certificate-issuer "https://token.actions.githubusercontent.com" \
+  ghcr.io/org/service@sha256:digest
+```
+
+

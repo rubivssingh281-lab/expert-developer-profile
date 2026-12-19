@@ -47,3 +47,5 @@ Naive LLM judges suffer from **verbosity bias**, **position bias**, and **self-m
 
 - **GraphRAG Evaluation**: Beyond flat chunk precision/recall, score *entity-link traversal completeness* (multi-hop edge coverage) and *community summary faithfulness* (ensuring synthesis across clusters does not fabricate relations).
 - **Closed-Loop Trace Sampling**: Asynchronously sample `5%–20%` of live production traffic through the identical offline eval suite, automatically promoting clustered production failures into the versioned Golden Dataset.
+- **Stochastic Variance Management in CI**: Execute multi-run judge evaluations and gate PR merges on lower confidence bounds rather than noisy single-sample runs, paired with canary drift rollbacks post-deploy.
+

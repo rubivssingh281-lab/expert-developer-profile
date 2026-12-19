@@ -46,3 +46,13 @@ def route_by_complexity(prompt: str, intent_confidence: float, requires_multi_ho
         return ModelTier.FRONTIER_MOE
     return ModelTier.SLM_LOCAL
 ```
+
+---
+
+## 5. Prefill-Decode (P/D) Disaggregation (`vLLM` & `SGLang`)
+
+On long-context RAG and multi-turn agentic workloads, collocating prefill and decode causes massive prompts to stall streaming Inter-Token Latency (ITL). **P/D Disaggregation** splits compute-heavy prefill nodes from memory-bandwidth-heavy decode nodes:
+- **vLLM Modular Connectors (`NixlConnector` / `MooncakeConnector`)**: Supports flexible peer-to-peer KV cache transfer and bi-directional multi-turn KV reuse across tensor/context-parallel pools.
+- **SGLang (`RadixAttention` + Push Routing)**: Prefill workers compute prefix-cached KV blocks and push tensors over RDMA/InfiniBand (`NIXL`) to decode-only workers.
+- **FP8 KV Transport Acceleration**: Quantizing KV caches to `FP8` halves HBM storage and **doubles effective RDMA/RoCEv2 interconnect throughput** between prefill and decode pools. *(Keep collocated chunked prefill for short uniform prompts where network hops add unnecessary overhead.)*
+

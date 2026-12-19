@@ -136,3 +136,31 @@ Accelerate inference and training with fused Triton kernels:
 ```python
 compiled_model = torch.compile(model, mode="reduce-overhead")
 ```
+
+---
+
+## 5. PyTorch FSDP2 (`fully_shard`), `DTensor` & Selective Activation Checkpointing
+
+Modern PyTorch distributed training replaces legacy monolithic FSDP with **FSDP2** (`fully_shard` backed by `DTensor` per-parameter sharding), eliminating `recordStream` allocator churn:
+
+```python
+from __future__ import annotations
+
+import torch
+from torch.distributed.algorithms._checkpoint.checkpoint_wrapper import checkpoint_wrapper
+from torch.distributed.fsdp import fully_shard
+
+# Export in runtime env: PYTORCH_CUDA_ALLOC_CONF="expandable_segments:True,max_split_size_mb:512"
+def prepare_fsdp2_model(model: torch.nn.Module, device_mesh: object) -> torch.nn.Module:
+    """Applies Selective Activation Checkpointing, FSDP2 per-layer sharding, and torch.compile."""
+    for layer in model.layers:  # type: ignore[attr-defined]
+        # Checkpoint only heavy transformer blocks instead of full graph recomputation
+        ckpt_layer = checkpoint_wrapper(layer, preserve_rng_state=False)
+        fully_shard(ckpt_layer, mesh=device_mesh)
+    fully_shard(model, mesh=device_mesh)
+    # Compile AFTER sharding so TorchInductor fuses all-gather/reduce-scatter collectives
+    return torch.compile(model, mode="reduce-overhead", fullgraph=False)
+```
+
+- **Low-Precision All-Gather (`torchao`)**: Pair FSDP2 tensor-subclass extension points with `Float8` or `NF4` all-gathers to slash inter-node bandwidth during parameter reconstruction.
+
