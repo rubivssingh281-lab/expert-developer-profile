@@ -74,3 +74,11 @@ For video diffusion (DiT), super-resolution, and local inference within an 8 GB 
 - Configure `--kv-cache-dtype fp8_e5m2` or `fp8_e4m3` to double rollout batch throughput with negligible generation loss.
 - **Zero-Copy Weight Transfer**: Stream DTensor state dict updates directly from FSDP2 rank 0 to vLLM's `load_weights()` memory without intermediary disk serialization.
 
+---
+
+## 5. vLLM V1 Unified Engine & Unsloth + TRL `GRPOTrainer`
+
+- **vLLM V1 Architecture**: Replaces V0's split scheduler with a unified `{request_id: num_tokens}` scheduler where **chunked prefill** (`max_num_batched_tokens`) is enabled by default—prioritizing decode streams first and eliminating head-of-line blocking—alongside prefix caching and `Outlines`/logit-masked structured JSON decoding.
+- **Unsloth + TRL `GRPOTrainer` (`@vram8` / Single-GPU RLVR)**: Combine 4-bit QLoRA (`load_in_4bit=True`, `use_gradient_checkpointing="unsloth"`, `adamw_8bit`) with deterministic Python verifiers (`reward_xml_format`, `reward_correctness`) and explicit `<think>` length-penalty guards to prevent rambling reasoning loops.
+
+

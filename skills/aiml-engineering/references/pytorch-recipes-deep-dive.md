@@ -164,3 +164,12 @@ def prepare_fsdp2_model(model: torch.nn.Module, device_mesh: object) -> torch.nn
 
 - **Low-Precision All-Gather (`torchao`)**: Pair FSDP2 tensor-subclass extension points with `Float8` or `NF4` all-gathers to slash inter-node bandwidth during parameter reconstruction.
 
+---
+
+## 6. PyTorch 2.6/2.7 FlexAttention & Float8 Parity
+
+- **FlexAttention (`torch.nn.attention.flex_attention`)**: Define custom attention patterns (sliding-window, document packing masks, prefix LM, ALiBi) purely in Python via `score_mod` / `mask_mod`; `torch.compile` lowers them into fused block-sparse Triton kernels without custom CUDA C++. *(For plain causal attention, keep FlashAttention-3/4 kernels, which retain a 5%–15% raw throughput edge.)*
+- **Compiler Graph-Break Hygiene**: Replace complex-number RoPE or data-dependent Python branching inside transformer blocks with `einops`/tensor operations so TorchInductor compiles end-to-end without stalls.
+- **`torchao` Float8 Training Parity**: Combines FP8 linear matmuls with FP8 FSDP2 all-gather collectives, achieving BF16 loss-curve parity with substantial wall-clock and MFU gains (`50%–65%+` on multi-node clusters).
+
+

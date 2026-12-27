@@ -95,3 +95,13 @@ class ContextCompactionEngine:
 ## 4. Episodic Memory Sync (`.agent/memory/`)
 
 When milestones, capacity limits, or architectural trade-offs are settled, persist them to disk in `.agent/memory/project_state.schema.json` and `.agent/memory/adr_ledger_template.md`. This ensures that subsequent sessions resume with full fidelity without querying the user or re-running expensive discovery passes.
+
+---
+
+## 5. Prompt Caching Economics, Observation Masking & Subagent Isolation
+
+- **Cache-Aware Layering**: Place immutable system rules and static tool schemas at token `0` (**Immutable Head**) and volatile user/scratchpad turns at the **Volatile Tail**—never inject dynamic timestamps or session IDs above the cache breakpoint, or prefix hashes will thrash.
+  - **Anthropic `cache_control`**: `1.25x` write cost, `0.1x` read cost (**90% input cost reduction** and up to **80% lower TTFT**).
+  - **OpenAI Automatic Prefix Caching**: Triggers on stable prefixes `>= 1,024` tokens (**50% cached input discount**).
+- **Observation Masking & Subagent Isolation**: Truncate verbose historical JSON/log outputs while preserving action summaries, and quarantine noisy 20k+ token codebase/PDF exploration inside isolated subagents returning concise 1k–2k token briefs.
+

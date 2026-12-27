@@ -154,4 +154,17 @@ Remote Streamable HTTP MCP servers act as **OAuth 2.1 Resource Servers**:
 ### 5.2 A2A Bounded Maker-Checker State Machine
 Under Linux Foundation A2A (`/.well-known/agent-card.json`), pair agent handoffs with a deterministic finite-state machine (`Awaiting_A2A_Response` -> `Evaluating_Artifact` -> `Next_Step`) and sandwich **OPA / JSON Schema validation gates** between `Maker` and `Checker` agents with a strict `max_retries` cap.
 
+---
+
+## 6. MCP `2025-11-25` Async Tasks, Elicitation & LangGraph + Temporal Durability
+
+### 6.1 MCP Tasks, Elicitation & Structured Outputs
+- **Asynchronous Tasks (`working`, `input_required`, `completed`, `failed`, `cancelled`)**: Supports *"call-now, fetch-later"* execution by returning a task handle/URI immediately for long-running operations without holding synchronous HTTP/SSE connections open.
+- **Form & URL Mode Elicitation**: Servers pause safely in `input_required` to collect missing structured arguments via JSON Schema forms or direct users out-of-band via URL mode (OAuth consents, payment approvals).
+
+### 6.2 LangGraph (Brain) + Temporal (`temporalio[langgraph]`, Muscle)
+- **The Inside-the-Node Crash Trap**: Database checkpointers like `PostgresSaver` persist state only *between* graph nodes—if a worker container is evicted mid-loop inside a node, state is lost.
+- **Production Solution**: Wrap LangGraph supervisor/swarm handoffs inside **Temporal Workflows** so `429` backoffs, multi-day `interrupt()` HITL pauses (at zero compute cost), and concurrent parallel reducer writes survive process crashes cleanly.
+
+
 

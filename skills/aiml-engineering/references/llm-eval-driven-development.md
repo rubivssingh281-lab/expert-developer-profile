@@ -49,3 +49,12 @@ Naive LLM judges suffer from **verbosity bias**, **position bias**, and **self-m
 - **Closed-Loop Trace Sampling**: Asynchronously sample `5%–20%` of live production traffic through the identical offline eval suite, automatically promoting clustered production failures into the versioned Golden Dataset.
 - **Stochastic Variance Management in CI**: Execute multi-run judge evaluations and gate PR merges on lower confidence bounds rather than noisy single-sample runs, paired with canary drift rollbacks post-deploy.
 
+---
+
+## 4. Production Retrieval Stack (`BGE-M3` + `ColBERT` Late Interaction + `Ragas`)
+
+- **`BGE-M3` Unified Embedding Serving**: Generates **dense** semantic vectors, **learned sparse** lexical weights, and **multi-vector** token embeddings from a single multilingual model deployment.
+- **Late Interaction Reranking (`ColBERT` / `PLAID`)**: Preserves token-level embeddings for query-document MaxSim scoring, achieving cross-encoder accuracy at bi-encoder-friendly latency after initial RRF candidate fusion.
+- **Dual Eval Harness (`DeepEval` + `Ragas`)**: Pair `DeepEval` pytest assertions with `Ragas` faithfulness, answer relevance, and context precision/recall baselines across semantic/hierarchical chunks.
+
+
