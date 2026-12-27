@@ -32,19 +32,23 @@ def issue_passkey_challenge(rp_id: str) -> WebAuthnChallenge:
 
 ---
 
-## 2. Decoupled Authorization via Policy-as-Code (OPA / Rego)
+## 2. Decoupled Authorization via Policy-as-Code (OPA / Rego v1 + Envoy `ext_authz`)
 
-Keep authorization rules out of scattered `if/else` endpoint branches. Evaluate centralized **Open Policy Agent (OPA)** Rego policies on every API and microservice boundary:
+Keep authorization rules out of scattered `if/else` endpoint branches. Co-locate an **Open Policy Agent (OPA)** sidecar (`127.0.0.1:9191`, `< 2ms` gRPC latency) behind Envoy's `ext_authz` filter with **`failure_mode_allow: false`** (fail closed) and fetch signed policy bundles dynamically via the OPA Bundle API:
 
 ```rego
-package authz.api
+package envoy.authz
+
+import rego.v1
 
 default allow := false
 
-# Enforce tenant isolation (anti-BOLA) + role verification on every request
+# Enforce tenant isolation (anti-BOLA) + SPIFFE mTLS SAN + role verification
 allow if {
     input.jwt.verified == true
     input.jwt.tenant_id == input.resource.tenant_id
+    spiffe_id := input.attributes.source.certificate.uri_sans[_]
+    startswith(spiffe_id, "spiffe://prod.internal/ns/production/sa/")
     input.action == "read"
 }
 

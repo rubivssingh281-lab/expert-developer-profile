@@ -87,14 +87,19 @@ def validate_outbound_url(url: str) -> str:
 | **`ASI05`** | **Inappropriate Code Execution** | Ephemeral sandbox containers / WASI capability isolation (`--read-only`). |
 | **`ASI06`** | **Memory & State Poisoning** | Sanitize RAG chunks before vector ingestion; bind `tenant_id` predicates. |
 | **`ASI07`** | **Insecure Inter-Agent Comms** | Sign/verify A2A envelopes over mTLS with SPIFFE SVIDs. |
+| **`ASI08`** | **Cascading Agent Failures** | Orchestrator circuit breakers, loop caps, and rollback checkpoints. |
+| **`ASI09`** | **Human-Agent Trust Exploitation** | Out-of-band cryptographic action confirmations showing exact diff/impact. |
+| **`ASI10`** | **Rogue Agents** | Enforce **Least Agency** inside ephemeral MicroVM/gVisor/Wasm sandboxes. |
 
-### Downstream Keyless Verification (Sigstore Fulcio + Rekor)
+### Downstream Keyless Verification (Sigstore Cosign v3 Bundle & SLSA v1.0/v1.1)
+Cosign v3 defaults to the unified **Sigstore Bundle** (`.sigstore.json` packaging signature, Fulcio certificate, and Rekor inclusion proof) paired with `actions/attest-build-provenance` (`buildDefinition` + `runDetails`):
+
 ```bash
-cosign verify-attestation \
-  --type cyclonedx \
-  --certificate-identity "https://github.com/org/repo/.github/workflows/secure-release.yml@refs/tags/*" \
-  --certificate-issuer "https://token.actions.githubusercontent.com" \
-  ghcr.io/org/service@sha256:digest
+cosign verify-blob-attestation \
+  --bundle bundle.sigstore.json \
+  --certificate-oidc-issuer="https://token.actions.githubusercontent.com" \
+  --certificate-identity-regexp="^https://github.com/org/repo/.github/workflows/release.yml.?" \
+  artifact.tar.gz
 ```
 
 

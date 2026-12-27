@@ -70,4 +70,14 @@ When an application must fetch a remote URL provided by a user:
   - **Session Rotation**: Invalidate existing session ID and issue a new session token immediately upon any privilege level change (e.g. login, 2FA completion, password change) to neutralize session fixation attacks.
 - **Mishandling of Exceptional Conditions (OWASP 2025 A10)**:
   - Catch unhandled exceptions at framework boundaries.
-  - Return standardized RFC 7807 problem payloads without leaking stack traces, memory addresses, or database connection strings.
+  - Return standardized RFC 9457 (`application/problem+json`) problem payloads without leaking stack traces, memory addresses, or database connection strings (`CWE-209`).
+  - Always **fail closed** (`CWE-636`): when an authz/policy/rate-limit check errors, deny the request instead of defaulting to allow.
+
+---
+
+## 6. OWASP Top 10:2025 Structural Shifts
+- **`A01:2025` Broken Access Control**: Remains #1 and now officially absorbs **SSRF** into access-control boundary verification.
+- **`A02:2025` Security Misconfiguration**: Elevated to #2—enforce hardened defaults, explicit CORS allowlists, and `Policy-as-Code` IaC checks.
+- **`A03:2025` Software Supply Chain Failures**: Expands `A06:2021` to cover transitive dependencies (`CWE-1104`, `CWE-1329`), CI/CD runners, registries, and PBOMs/SBOMs.
+- **`A10:2025` Mishandling of Exceptional Conditions**: Encompasses 24 CWEs covering fail-open logic, uncaught exceptions, and verbose error leaks.
+
