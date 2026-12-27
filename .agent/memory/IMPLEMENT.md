@@ -76,4 +76,15 @@
 - `skills/frontend-fullstack-engineering/references/`: Added Next.js 15/16 uncached defaults, async request APIs, `drizzle-zod`, and `< 50ms` main-thread INP budgets.
 - `skills/systems-rust-wasm-edge/references/`: Added WASI 0.2 (`wasi:http/proxy`), UniFFI static/shared artifacts, Loro CRDT, SQLite Wasm on OPFS, and Cloudflare Durable Objects with embedded SQLite + WebSocket Hibernation.
 
+### Integration 8: 21-Search Deep Production Refresh Across All 8 Domains (`M9`)
+- `skills/agentic-orchestration/references/`: Added MCP `2025-11-25` async Tasks + Form/URL Elicitation, LangGraph (`PostgresSaver` trap) + `temporalio[langgraph]` durability, Prompt Caching Economics (Anthropic `cache_control` 90% discount vs OpenAI `1,024+` prefix 50% discount), Observation Masking, and Subagent Isolation.
+- `skills/aiml-engineering/references/`: Added PyTorch 2.6/2.7 FlexAttention (`score_mod`/`mask_mod`) + `torchao` Float8 MFU parity, vLLM V1 unified chunked-prefill scheduler + Unsloth/TRL `GRPOTrainer`, and `BGE-M3` + `ColBERT/PLAID` late-interaction reranking + `Ragas`.
+- `skills/cybersecurity-appsec/references/`: Added OWASP Top 10:2025 (`A01` SSRF absorption, `A02`, `A03` Supply Chain, `A10` Mishandling of Exceptional Conditions `CWE-636`/`CWE-209`), OWASP Agentic `ASI08`–`ASI10` + Least Agency sandboxes, Cosign v3 unified `.sigstore.json` bundles + SLSA v1.0/v1.1, and OPA Rego v1 Envoy `ext_authz` (`failure_mode_allow: false`).
+- `skills/data-engineering-observability/references/`: Added `PyIceberg` JVM-free reads + ADBC/Flight SQL, OpenTelemetry Weaver CI schema validation, and GenAI tail-sampling cost/signal split.
+- `skills/devops-engineering/references/`: Added Gateway API v1.2/v1.3 (`GRPCRoute`, `BackendTLSPolicy`, Cilium `bpf.tproxy=true`), NVIDIA DCGM + Karpenter GPU synergy, OpenTofu 1.8–1.10 (`encrypted_metadata_alias`, S3 locking), and CNCF OpenCost.
+- `skills/fastapi-backend-architecture/references/`: Added `asyncio.TaskGroup` structured concurrency, `uvloop` + `httptools`, ConnectRPC HTTP/1.1+HTTP/2 bridge, and PostgreSQL 18 `VIRTUAL` generated columns + retained `pg_upgrade` stats + `initdb` checksums.
+- `skills/frontend-fullstack-engineering/references/`: Added Next.js 16 (`'use cache'`, `cacheLife`, `cacheTag`, `updateTag()`, Turbopack default, `proxy.ts`), React 19.2 (`<Activity />`, `useEffectEvent()`, View Transitions), `drizzle-orm/zod` (`zod/v4`), Playwright 1.50+ ARIA Snapshots (`toMatchAriaSnapshot`), and Playwright MCP.
+- `skills/systems-rust-wasm-edge/references/`: Added Rust 2024 Edition async closures, WASI 0.3 native ABI async (`async func`, `stream<T>`, `future<T>`), Spin + Wasmtime execution, and `ElectricSQL` + `Zero` sync engines.
+
+
 
