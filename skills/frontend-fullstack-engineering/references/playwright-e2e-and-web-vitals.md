@@ -62,6 +62,19 @@ test("creates a post and survives reload", async ({ page }) => {
 });
 ```
 
+### 2.1 Playwright 1.50+ ARIA Snapshots & Playwright MCP
+- **ARIA Snapshots (`toMatchAriaSnapshot`)**: Assert structural accessibility trees in compact YAML instead of brittle CSS selectors or flaky pixel diffs:
+  ```typescript
+  await expect(page.locator("#main-content")).toMatchAriaSnapshot(`
+    - banner:
+      - heading "Main Dashboard" [level=1]
+    - navigation:
+      - link "Overview"
+  `);
+  ```
+- **Playwright MCP Server**: Exposes structured accessibility trees with deterministic element refs (`ref=e5`) so coding agents verify live UI flows without coordinate guessing or raw HTML bloat.
+
+
 ---
 
 ## 3. Core Web Vitals Hardening Budgets

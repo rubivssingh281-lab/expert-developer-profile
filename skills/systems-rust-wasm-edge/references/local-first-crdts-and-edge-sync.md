@@ -37,6 +37,8 @@ pub fn missing_ranges(local: &StateVector, remote: &StateVector) -> Vec<(ActorId
 
 ---
 
-## 3. Edge Computing Security & Persistence Rules
+## 3. Sync Engines (`ElectricSQL` / `Zero`) & Edge Persistence Rules
+- **Automated Postgres Sync Middleware**: Pair client SQLite/OPFS with **ElectricSQL** (partial replication via Postgres "shapes") or **Zero** (query-based authoritative client cache) before building custom WebSocket sync loops from scratch.
 - **End-to-End Encryption (E2EE)**: Encrypt CRDT binary payloads on-device before transmitting through Edge sync relays so edge nodes route opaque ciphertext without reading sensitive user data.
 - **Periodic Snapshot Compaction**: Compact historical CRDT tombstones into pruned snapshots in background workers to prevent unbounded storage growth.
+

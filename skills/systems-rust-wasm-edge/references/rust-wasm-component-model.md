@@ -43,10 +43,11 @@ world edge-worker {
 
 ---
 
-## 3. Production Rust Guardrails & WASI 0.2 Targets
-- **Zero `unsafe` by Default**: Enforce `#![forbid(unsafe_code)]` in domain crates; isolate any FFI glue behind minimal audited wrappers.
+## 3. Production Rust 2024 Guardrails, WASI 0.2/0.3 & Spin/Wasmtime
+- **Rust 2024 Edition (1.85+) & Zero `unsafe`**: Enforce `#![forbid(unsafe_code)]` in domain crates; leverage Rust 2024 async closures for ergonomic non-blocking I/O without manual FFI boilerplate.
 - **No Panics Across FFI/Wasm**: Never call `.unwrap()` or `.expect()` on untrusted input in exported functions; return typed `Result<T, DomainError>` mapped cleanly across UniFFI/WIT boundaries.
-- **WASI 0.2 (`wasi:cli` / `wasi:http/proxy`)**: Target standardized capability-based WASI 0.2 worlds on Wasmtime, WasmEdge, Fastly Compute, or Cloudflare Workers instead of legacy POSIX emulation.
+- **WASI 0.2 & WASI 0.3 Native Async**: Build on stable capability-based WASI 0.2 (`wasi:cli`, `wasi:http/proxy`) and adopt WASI 0.3 ABI-level `async func`, `stream<T>`, and `future<T>` run on **Wasmtime** (Bytecode Alliance) and **Spin** serverless microservices.
 - **UniFFI Native Mobile Packaging**: Generate idiomatic Swift/Kotlin bindings via UniFFI proc-macros or `.udl` files compiled into `.a`, `.so`, or `.framework` artifacts without manual JNI boilerplate.
 - **Proxy-Wasm for Gateways**: Compile lightweight auth/telemetry filters to `wasm32-wasip1` for sandboxed execution inside Envoy/Istio/Kong proxies without process restarts.
+
 

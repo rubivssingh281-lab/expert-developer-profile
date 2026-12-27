@@ -125,8 +125,10 @@ export function CreatePostForm() {
 
 ---
 
-## 4. Next.js 15/16 Semantics & Drizzle-Zod Schema Derivation
+## 4. Next.js 16 + React 19.2 Cache Components & `drizzle-orm/zod`
 
-- **Uncached Defaults & Async Request APIs**: Next.js 15/16 defaults `fetch()` and route handlers to uncached execution (preventing stale data bugs) and requires awaiting dynamic request APIs (`await cookies()`, `await headers()`, `await searchParams`). Enable `reactCompiler: true` in `next.config.ts` and use `useFormStatus` for deep submit buttons without prop drilling.
-- **Single-Source Schema Derivation (`drizzle-zod`)**: Generate runtime Zod validators straight from Drizzle Postgres tables (`createInsertSchema(table)`) so DB constraints and Server Action validation never drift.
+- **Explicit Caching (`'use cache'`) & Turbopack Default**: Next.js 16 executes dynamically by default (using Turbopack for `dev` and `build`) and uses explicit `'use cache'` directives paired with `cacheLife`, `cacheTag`, and `updateTag()` inside Server Actions (`cacheComponents: true` unifies PPR).
+- **Async Request APIs & `proxy.ts`**: Always `await cookies()`, `await headers()`, and `await searchParams`; keep network edge interception explicit in `proxy.ts`. Use React 19.2's `useEffectEvent()`, `<Activity />`, and View Transitions (`transitionTypes`) alongside `useFormStatus`.
+- **Single-Source Schema Derivation (`drizzle-orm/zod` + `zod/v4`)**: Drizzle ORM v1 consolidates `createSelectSchema` / `createInsertSchema` under `drizzle-orm/zod` targeting `zod/v4` so Postgres constraints and Server Action validation never drift.
+
 

@@ -10,7 +10,7 @@ Modern systems reject one-size-fits-all protocols and match each boundary to its
 
 | Boundary | Protocol | Why |
 | :--- | :--- | :--- |
-| **Internal Service-to-Service** | **gRPC (HTTP/2 + Protobuf)** | Binary payloads, strict `.proto` contracts, bidirectional streaming, up to 10x lower serialization overhead than JSON. |
+| **Internal Service-to-Service** | **gRPC / ConnectRPC (HTTP/2 + Protobuf)** | Binary payloads, strict `.proto` contracts, bidirectional streaming, up to 10x lower serialization overhead than JSON; **ConnectRPC** also supports standard HTTP/1.1 JSON/Protobuf without complex client framing. |
 | **Client Aggregation (Web/Mobile)** | **GraphQL** | Eliminates over-fetching and under-fetching across multi-entity screens in a single round-trip. |
 | **Public / Partner Ecosystems** | **REST (OpenAPI + JSON)** | Ubiquitous HTTP caching, human readability, and mature OAuth2/API Gateway compatibility. |
 

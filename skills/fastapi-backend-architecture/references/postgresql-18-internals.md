@@ -34,6 +34,11 @@ SELECT * FROM orders WHERE status = 'COMPLETED' AND created_at >= NOW() - INTERV
   ```
 - **Advantage**: Guaranteed monotonic B-Tree insertion locality—combines the sequential write performance of auto-incrementing integers with the global uniqueness and distributed generation safety of UUIDs.
 
+### D. `VIRTUAL` Generated Columns, Retained Stats & Checksums
+- **`VIRTUAL` Generated Columns (Default in PG 18)**: Computed dynamically on read rather than persisted on disk (unless `STORED` is explicitly specified), eliminating redundant storage and write amplification.
+- **Retained Optimizer Stats & Checksums**: `pg_upgrade` retains planner statistics across major upgrades (eliminating cold-plan regressions), and `initdb` enables data checksums by default for immediate corruption detection.
+
+
 ---
 
 ## 2. Advanced Indexing Strategies

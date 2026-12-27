@@ -189,5 +189,26 @@ engine = create_async_engine(
 )
 ```
 
-- Use FastAPI `lifespan` context managers (not legacy `@app.on_event`), run Uvicorn with `uvloop`, and configure Pydantic v2 DTOs with `ConfigDict(from_attributes=True)` for ORM mapping.
+- Use FastAPI `lifespan` context managers (not legacy `@app.on_event`), run Uvicorn with `uvloop` + `httptools`, cache `pydantic-settings` via `@lru_cache`, and configure Pydantic v2 DTOs with `ConfigDict(from_attributes=True, str_strip_whitespace=True)` for ORM mapping.
+
+---
+
+## 5. Structured Concurrency (`asyncio.TaskGroup`)
+
+Avoid fire-and-forget `asyncio.create_task()` calls that silently leak or swallow exceptions. Use Python 3.11+ `asyncio.TaskGroup` so sibling tasks cancel deterministically if any dependency fails:
+
+```python
+from __future__ import annotations
+
+import asyncio
+from typing import Any
+
+async def fetch_aggregated_context(fetch_user: Any, fetch_orders: Any) -> dict[str, Any]:
+    """Executes concurrent I/O inside a failure-bounded structured concurrency group."""
+    async with asyncio.TaskGroup() as tg:
+        user_task = tg.create_task(fetch_user())
+        orders_task = tg.create_task(fetch_orders())
+    return {"user": user_task.result(), "orders": orders_task.result()}
+```
+
 
