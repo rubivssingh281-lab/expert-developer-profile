@@ -12,9 +12,9 @@ Platform Engineering eliminates cognitive load by providing self-service **Golde
 
 ---
 
-## 2. Kubernetes Gateway API (Replacing Legacy Ingress)
+## 2. Kubernetes Gateway API (v1.2/v1.3 Replacing Legacy Ingress)
 
-The **Kubernetes Gateway API** replaces annotation-overloaded `Ingress` objects with role-oriented, portable CRDs (`GatewayClass`, `Gateway`, `HTTPRoute`) supporting native traffic splitting, header matching, and zero-downtime canary rollouts:
+The **Kubernetes Gateway API** replaces annotation-overloaded `Ingress` objects with role-oriented, portable CRDs (`GatewayClass`, `Gateway` managed by Platform teams; `HTTPRoute`, `GRPCRoute`, `TLSRoute`, and `BackendTLSPolicy` managed by App teams) supporting native traffic splitting and zero-downtime canary rollouts (pair with Cilium `bpf.tproxy=true` for optimal eBPF L7 datapaths):
 
 ```yaml
 apiVersion: gateway.networking.k8s.io/v1
@@ -38,6 +38,9 @@ spec:
           port: 8000
           weight: 10
 ```
+
+- **GPU Fleet Synergy**: Pair KEDA pod scaling (driven by Prometheus NVIDIA DCGM and `vllm:num_requests_waiting`) with **Karpenter** node provisioning so GPU instances spin up only for pending pod demand.
+
 
 ---
 

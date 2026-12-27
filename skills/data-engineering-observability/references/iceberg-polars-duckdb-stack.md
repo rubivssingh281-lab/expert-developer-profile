@@ -99,3 +99,8 @@ def zero_copy_duckdb_to_polars(parquet_glob: str) -> pl.DataFrame:
     return pl.from_arrow(arrow_tbl).lazy().filter(pl.col("total") > 1000).collect()
 ```
 
+### 4.3 `PyIceberg` & JVM-Free Lakehouse Control
+- Use **`PyIceberg`** in Python serverless workers/containers to inspect Iceberg v3 snapshots, prune manifests, and stream Arrow batches directly from **Apache Polaris** REST catalogs into Polars or DuckDB—zero JVM/Spark startup overhead.
+- Pair **ADBC** drivers (replacing JDBC/ODBC row cursors) with **Arrow Flight SQL** over gRPC for line-rate columnar microservice reads.
+
+

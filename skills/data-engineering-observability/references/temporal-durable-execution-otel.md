@@ -89,3 +89,11 @@ def trace_llm_tool_step(
 - **GenAI Semantic Attributes**: Standardize spans on `gen_ai.operation.name` (`chat`, `embeddings`), `gen_ai.request.model`, `gen_ai.usage.input_tokens`, and `gen_ai.usage.output_tokens`, validated in CI via OpenTelemetry Weaver.
 - **Sticky Collector Routing & PII Scrubbing**: Place a Trace-ID consistent-hashing load-balancing exporter in front of OTel Collector tail-sampling nodes so asynchronous Temporal spans reach the same collector instance, and run `transform`/redaction processors to scrub secrets/PII from `gen_ai.*.message` payloads before export.
 
+---
+
+## 4. OpenTelemetry Weaver Schema Validation & GenAI Span Taxonomy
+
+- **OTel Weaver in CI**: Maintain normative YAML semantic registries and run **OpenTelemetry Weaver** checks in pull requests to block telemetry schema drift across `invoke_agent`, `execute_tool`, `retrieval`, and `chat` spans (`gen_ai.provider.name`, `gen_ai.operation.name`).
+- **Tail-Sampling Cost/Signal Split**: Retain `100%` of traces containing `error.type`, failed tool calls, HITL interrupts, or high token cost, while sampling routine healthy traces at `5%–10%` and full message payloads at `10%–20%` via the Collector `transform` processor.
+
+
